@@ -1,0 +1,74 @@
+management:
+  endpoint:
+    health:
+      show-details: always
+
+server:
+  servlet:
+    context-path: /epicor-proxy-ap
+  port: 8080
+  forward-headers-strategy: framework
+
+spring:
+  datasource:
+    jdbc-url: "jdbc:mysql://${insight.db.host-port}/${insight.db.schema}?zeroDateTimeBehavior=convertToNull&useGmtMillisForDatetimes=true&serverTimezone=Hongkong&useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8"
+    url: ${spring.datasource.jdbc-url}
+    username: ${insight.db.user}
+    password: ${insight.db.password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  cloud:
+    gcp:
+      project-id: cs-sit-app-serv-proj-a476694f
+      credentials:
+        location: "classpath:gcp-sit-hk-credentials.json"
+    config:
+      enabled: false
+
+encrypt:
+  key-store:
+    location: ${ENCRYPT_KEYSTORE_LOC}
+    alias: ${ENCRYPT_ALIAS}
+    password: ${ENCRYPT_PASSWORD}
+    secret: ${ENCRYPT_SECRET}
+
+insight:
+  db:
+    host-port: "sit-indb.bss.pccwglobal.com:3306"
+    schema: WebHynet
+    user: devepicorapiap
+    password: '{cipher}AgCgYVp8LJxC0aOeXKhwpqsa/zxtGnzMhqixxprRIwqQkDy3gUinxj/VYZAaXSB7NCd42mbcPpjBrF7NMH9/m6fnnRII2D1o1eeah/G7pomPOuhJDpLuYEhJJVfR2e8APym+gJ9X0lAUgjnw09OH2WK9BPwBcailKINKfqOHoXqjdsSLN7vuB9sYqCBcCr9kKF0qOcG2nZRjdX2meCJo1eENKX8qELJVBdnQO1ZzKsQ2M/do3FDgE+9v5H7KDkkWWqVD0IZA4ts4ymHi5sGeirNnokO708CTkfV2K8Zq6rhOw87an3rbA0cV5HtS6BNAUNNbWxN2ZrQTwAcLiVDqpEtMTGMb2vnza2/zoNwlxt6hyc4xInUKFFb1N90rLTzw/5BPXVt7dO8tQ6Jkgzjquf1qwWN8HE0kCRxs4NHLlch7DP0etpllv5WPYihy1WGlDfivl1JZDRXqRIQ/bdt7fH0OMUAr4sjqk+mt0nLEc3O1YWBZX3JrllN6hS+tGIODdvA00Bl9bwPFLomaUavqPtXjrIW9kZSIDlcSC/ey2rVjrCOCQw+l/eDTz3/DYzZ1bDkNkcIKjuM5H6BJCMcMoq3mRPfWwOrvoH6yhAATt/P4qd8tZ+CNaKHa3fF2xMyGRVbz52bZ7Lc8zK9TwqprNjfMxNf5kUe6PgUubK4yRnoBBQNhUssii53JytTU6qYl0dIjVnE1o7cHwiMynP8Jon0rpfvSgv8j/TToE2Syz79scA=='
+
+epicor:
+  api:
+    url: "https://uksouthdtadtl01.epicorsaas.com/SaaS540Third"
+    key: 'TVY3QpguQ0WN3owbokD4zr29uD9S9WQlcLWGJIvSdhqpu'
+    id: insight-api-user
+#    secret: 'Y0i&r^j`G{'
+    secret: '{cipher}AgCvxM2Nt6fLKZiLw9xsRMDn1KYLpqeDnDHQlr05+LNHEQWjjBpOd1Tg+/pNbu1H20x8t0GQ8EMro3LDwjOwieMxVCtLZY2yBWER9LDoq9AsOE1S2xjxLwFGrv2ZlSNSR4eviKaMrhJT7DGuhBWTL3XTsb4/koteIetlQtKEv9r5KXVMYvCWdV8AnRvAicxJl79IGTDJBnQktOKIpTInKCVaH4V/UMn1ZJn9E0sg2JJLZpLOoBoWAC+XrQLx3OP9RM2vLAD7e93X3OpB+dpr3EgYjaeOJdtVtew8rhPYoJYjgKIskqpxSKV9a37F4RHEA802ncQlylzwFcUH+3s5i4EUnrnrCiJmFvcL2AiTMVgYdtCNXTFD2NeaP4Xb2HxrxsHXREC2T/7k+B+7AvKoG8cynulbfwPiRLsHh2Jxk6+w+rgFQHokdcpGBQJPOkgp3TLFjRqmYdF/rlR8amDSNG9fUsFTPb8TKGRS6CB6z9Eqx4jfoKeLYXPcqIq2RGef6TfXSeyl5OacQ2dOqY5iB+71lZ0UUNMO1stW5BTpPL24k2RlqQDu9djz0Gu33s5PipCQkhRZpjs5Ql6oilp8rBsoWtIxoLtHhke34TDZYmQg9oFdFort+j7bqs2Z+WuOZHGdjnxe8nQcwlKpzJzZbpX7iQNJGScQh/G8g6uVUTi3eE1FI8uvhRlwsMwY3JrYo8u0e1+5G4P1MzPFydDZzIVf'
+
+#logging:
+#  level:
+#    com:
+#      pccwglobal: DEBUG
+#    reactor:
+#      netty:
+#        http:
+#          client: DEBUG
+logging.level.com.pccwglobal: DEBUG
+logging.level.org.springframework.web.client.RestTemplate: INFO
+logging.level.org.apache.http: INFO
+
+pubsubTopicName: epicor_ap_channel_uk
+pubsubSubscrptionName: epicor_ap_channel-sub-uk
+
+tyk:
+  base-uri: https://api.test.corp.consoleconnect.com
+  app:
+    bond-common:
+      app-uri: cs-bond-common
+      authorization-api: ${tyk.app.bond-common.app-uri}/auth/checkPermission	
+      oauth-token-uri: https://auth.test.consoleconnect.com/oauth/token
+      client-id: 4JG6kgbyU0UJkw62id5leMU5gzqhIuid
+      client-secret: qsioJ1z-yG2qRgTznodsEuafvcmTJ-WslMupxUylyodKox0Kr0FGgR96ngVGRK30
+      audience: api.test.corp.consoleconnect.com	
